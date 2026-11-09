@@ -1,44 +1,25 @@
 package com.mycompany.sistemmanajemenhotel;
 
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class SistemManajemenHotel {
 
-    public static void cariKamar(String nomorKamar, ArrayList<Kamar> daftar) throws KamarTidakDitemukanException {
-        System.out.println("\nMencari Kamar dengan Nomor: " + nomorKamar);
-        boolean ditemukan = false;
-        for (int i = 0; i < daftar.size(); i++) {
-            if (daftar.get(i).getNomorKamar().equalsIgnoreCase(nomorKamar)) {
-                daftar.get(i).tampilkanInfo();
-                ditemukan = true;
-            }
-        }
-        if (!ditemukan) {
-            throw new KamarTidakDitemukanException("Gagal: Kamar dengan nomor '" + nomorKamar + "' tidak terdaftar di sistem.");
-        }
-    }
-
-    public static void simulasiLayanan(Kamar kamar) {
-        kamar.layananKamar();
-    }
-
-  3  public static void main(String[] args) {
+    public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        ArrayList<Kamar> daftarKamar = new ArrayList<>();
-        HashMap<String, String> dataTamu = new HashMap<>();
+        Hotel hotelGrand = new Hotel("Grand Hotel Lampung");
         boolean isRunning = true;
 
-        try {
-            daftarKamar.add(new KamarReguler("101", 350000, "Single Bed"));
-            daftarKamar.add(new KamarReguler("102", 500000, "Double Bed"));
-            daftarKamar.add(new KamarSuite("201", 1200000, true));
-            daftarKamar.add(new KamarExecutive("301", 2500000, "Meja Rapat & Proyektor"));
+        hotelGrand.bukaHotel();
 
-            dataTamu.put("187101001", "Budi Santoso");
-            dataTamu.put("187101002", "Siti Aminah");
+        try {
+            hotelGrand.tambahKamar(new KamarReguler("101", 350000, "Single Bed"));
+            hotelGrand.tambahKamar(new KamarReguler("102", 500000, "Double Bed"));
+            hotelGrand.tambahKamar(new KamarSuite("201", 1200000, true));
+            hotelGrand.tambahKamar(new KamarExecutive("301", 2500000, "Meja Rapat & Proyektor"));
+
+            hotelGrand.tambahTamu(new Tamu("187101001", "Budi Santoso"));
+            hotelGrand.tambahTamu(new Tamu("187101002", "Siti Aminah"));
         } catch (Exception e) {
             System.out.println("Gagal menginisialisasi data awal: " + e.getMessage());
         }
@@ -49,12 +30,13 @@ public class SistemManajemenHotel {
 
         while (isRunning) {
             System.out.println("\n--- MENU UTAMA ---");
-            System.out.println("1. Tambah Kamar Baru (ArrayList)");
-            System.out.println("2. Tampilkan Seluruh Kamar");
-            System.out.println("3. Cari Kamar (Demo Custom Exception)");
-            System.out.println("4. Manajemen Tamu (Demo HashMap)");
-            System.out.println("5. Keluar");
-            System.out.print("Pilih Menu (1-5): ");
+            System.out.println("1. Tambah Kamar Baru");
+            System.out.println("2. Lihat Daftar Kamar");
+            System.out.println("3. Cari Kamar");
+            System.out.println("4. Kelola Tamu Hotel");
+            System.out.println("5. Reservasi Kamar (Demo Association)");
+            System.out.println("6. Keluar");
+            System.out.print("Pilih Menu (1-6): ");
 
             try {
                 int pilihan = scanner.nextInt();
@@ -77,51 +59,23 @@ public class SistemManajemenHotel {
                         scanner.nextLine();
 
                         if (jenis == 1) {
-                            System.out.print("Masukkan Tipe Ranjang (Single/Double/King): ");
-                            String ranjang = scanner.nextLine();
-                            daftarKamar.add(new KamarReguler(nomor, harga, ranjang));
+                            System.out.print("Masukkan Tipe Ranjang: ");
+                            hotelGrand.tambahKamar(new KamarReguler(nomor, harga, scanner.nextLine()));
                         } else if (jenis == 2) {
                             System.out.print("Memiliki Jacuzzi? (true/false): ");
-                            boolean jacuzzi = scanner.nextBoolean();
+                            hotelGrand.tambahKamar(new KamarSuite(nomor, harga, scanner.nextBoolean()));
                             scanner.nextLine();
-                            daftarKamar.add(new KamarSuite(nomor, harga, jacuzzi));
                         } else if (jenis == 3) {
                             System.out.print("Masukkan Fasilitas Bisnis: ");
-                            String fasilitas = scanner.nextLine();
-                            daftarKamar.add(new KamarExecutive(nomor, harga, fasilitas));
+                            hotelGrand.tambahKamar(new KamarExecutive(nomor, harga, scanner.nextLine()));
                         } else {
                             System.out.println("Jenis kamar tidak valid!");
-                            break;
                         }
-
-                        System.out.println("Sukses! Kamar berhasil ditambahkan. (Total Kamar: " + daftarKamar.size() + ")");
                         break;
 
                     case 2:
-                        System.out.println("\n--- Daftar Seluruh Kamar (ArrayList) ---");
-                        if (daftarKamar.isEmpty()) {
-                            System.out.println("Belum ada data kamar.");
-                        } else {
-                            for (int i = 0; i < daftarKamar.size(); i++) {
-                                System.out.printf("%d. ", (i + 1));
-                                daftarKamar.get(i).tampilkanInfo();
-                                simulasiLayanan(daftarKamar.get(i));
-                                daftarKamar.get(i).hitungDendaKeterlambatan();
-
-                                if (daftarKamar.get(i) instanceof DapatDipesan) {
-                                    DapatDipesan itemPesan = (DapatDipesan) daftarKamar.get(i);
-                                    itemPesan.prosesPemesanan();
-                                }
-
-                                if (daftarKamar.get(i) instanceof DapatDinilai) {
-                                    DapatDinilai itemNilai = (DapatDinilai) daftarKamar.get(i);
-                                    itemNilai.beriRating(5);
-                                }
-
-                                System.out.println();
-                            }
-                            System.out.println("* Total Objek Kamar Terdaftar: " + Kamar.totalKamarDibuat);
-                        }
+                        System.out.println("\n--- Daftar Seluruh Kamar ---");
+                        hotelGrand.lihatSemuaKamar();
                         System.out.print("Tekan Enter untuk melanjutkan...");
                         scanner.nextLine();
                         break;
@@ -132,11 +86,9 @@ public class SistemManajemenHotel {
                         String kataKunci = scanner.nextLine();
 
                         try {
-                            cariKamar(kataKunci, daftarKamar);
+                            hotelGrand.cariKamar(kataKunci);
                         } catch (KamarTidakDitemukanException e) {
                             System.out.println("Peringatan: " + e.getMessage());
-                        } finally {
-                            System.out.println("-> Sesi pencarian selesai dieksekusi.");
                         }
 
                         System.out.print("Tekan Enter untuk melanjutkan...");
@@ -144,38 +96,27 @@ public class SistemManajemenHotel {
                         break;
 
                     case 4:
-                        System.out.println("\n-- Kelola Tamu Hotel (HashMap) --");
-                        System.out.println("1. Tambah Tamu Baru");
-                        System.out.println("2. Cari Tamu via NIK");
-                        System.out.println("3. Tampilkan Semua Tamu");
+                        System.out.println("\n-- Kelola Tamu Hotel --");
+                        System.out.println("1. Tambah Tamu");
+                        System.out.println("2. Cari Tamu");
+                        System.out.println("3. Lihat Semua");
                         System.out.print("Pilih: ");
-                        int menuTamu = scanner.nextInt();
+                        int menuA = scanner.nextInt();
                         scanner.nextLine();
 
-                        if (menuTamu == 1) {
-                            System.out.print("Masukkan NIK (Key): ");
+                        if (menuA == 1) {
+                            System.out.print("Masukkan NIK: ");
                             String nik = scanner.nextLine();
-                            System.out.print("Masukkan Nama Lengkap (Value): ");
+                            System.out.print("Masukkan Nama: ");
                             String nama = scanner.nextLine();
-
-                            dataTamu.put(nik, nama);
-                            System.out.println("Berhasil menambahkan data tamu!");
-                        } else if (menuTamu == 2) {
-                            System.out.print("Masukkan NIK yang dicari: ");
-                            String searchNik = scanner.nextLine();
-
-                            if (dataTamu.containsKey(searchNik)) {
-                                System.out.println("Ditemukan! Nama Tamu: " + dataTamu.get(searchNik));
-                            } else {
-                                System.out.println("Tamu dengan NIK tersebut tidak terdaftar.");
-                            }
-                        } else if (menuTamu == 3) {
-                            System.out.println("Total Tamu Terdaftar: " + dataTamu.size());
-                            for (String keyNik : dataTamu.keySet()) {
-                                System.out.println("- NIK: " + keyNik + " | Nama: " + dataTamu.get(keyNik));
-                            }
+                            hotelGrand.tambahTamu(new Tamu(nik, nama));
+                        } else if (menuA == 2) {
+                            System.out.print("NPM/NIK yg dicari: ");
+                            hotelGrand.cariTamu(scanner.nextLine());
+                        } else if (menuA == 3) {
+                            hotelGrand.lihatSemuaTamu();
                         } else {
-                            System.out.println("Pilihan menu tamu tidak valid!");
+                            System.out.println("Pilihan tidak valid!");
                         }
 
                         System.out.print("Tekan Enter untuk melanjutkan...");
@@ -183,12 +124,40 @@ public class SistemManajemenHotel {
                         break;
 
                     case 5:
+                        System.out.println("\n-- Sistem Reservasi Kamar (Asosiasi) --");
+                        System.out.print("Masukkan NIK Pemesan: ");
+                        String inputNik = scanner.nextLine();
+
+                        Tamu peminjam = hotelGrand.getTamu(inputNik);
+                        if (peminjam == null) {
+                            System.out.println("Gagal: Tamu belum terdaftar di sistem!");
+                        } else if (hotelGrand.getJumlahKamar() == 0) {
+                            System.out.println("Gagal: Belum ada kamar yang tersedia.");
+                        } else {
+                            hotelGrand.lihatSemuaKamar();
+                            System.out.print("Pilih Nomor Urut Kamar yg ingin dipesan (1-" + hotelGrand.getJumlahKamar() + "): ");
+                            int noKamar = scanner.nextInt() - 1;
+                            scanner.nextLine();
+
+                            if (noKamar >= 0 && noKamar < hotelGrand.getJumlahKamar()) {
+                                Kamar itemPinjam = hotelGrand.getKamarInt(noKamar);
+                                TransaksiReservasi.prosesReservasi(peminjam, itemPinjam);
+                            } else {
+                                System.out.println("Nomor urut kamar tidak valid!");
+                            }
+                        }
+
+                        System.out.print("Tekan Enter untuk melanjutkan...");
+                        scanner.nextLine();
+                        break;
+
+                    case 6:
                         isRunning = false;
                         System.out.println("\nTerima kasih telah menggunakan Sistem Manajemen Hotel!");
                         break;
 
                     default:
-                        System.out.println("Pilihan tidak valid! Silahkan pilih angka 1-5.");
+                        System.out.println("Pilihan tidak valid! Silahkan pilih angka 1-6.");
                         break;
                 }
             } catch (InputMismatchException e) {
