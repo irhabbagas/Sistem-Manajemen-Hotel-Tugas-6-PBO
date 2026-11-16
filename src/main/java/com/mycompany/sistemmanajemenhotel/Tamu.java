@@ -1,6 +1,9 @@
 package com.mycompany.sistemmanajemenhotel;
 
-public class Tamu {
+import java.io.Serializable;
+
+public class Tamu implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String nik;
     private String nama;
 

@@ -1,6 +1,9 @@
 package com.mycompany.sistemmanajemenhotel;
 
-public abstract class Kamar {
+import java.io.Serializable;
+
+public abstract class Kamar implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String nomorKamar;
     private double hargaPerMalam;
     private boolean terisi;

@@ -1,6 +1,9 @@
 package com.mycompany.sistemmanajemenhotel;
 
-public class LobbyHotel {
+import java.io.Serializable;
+
+public class LobbyHotel implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String namaLobby;
     private int kapasitasKursi;
 

@@ -11,17 +11,20 @@ public class SistemManajemenHotel {
         boolean isRunning = true;
 
         hotelGrand.bukaHotel();
+        hotelGrand.muatDataDariFile();
 
-        try {
-            hotelGrand.tambahKamar(new KamarReguler("101", 350000, "Single Bed"));
-            hotelGrand.tambahKamar(new KamarReguler("102", 500000, "Double Bed"));
-            hotelGrand.tambahKamar(new KamarSuite("201", 1200000, true));
-            hotelGrand.tambahKamar(new KamarExecutive("301", 2500000, "Meja Rapat & Proyektor"));
+        if (hotelGrand.getJumlahKamar() == 0) {
+            try {
+                hotelGrand.tambahKamar(new KamarReguler("101", 350000, "Single Bed"));
+                hotelGrand.tambahKamar(new KamarReguler("102", 500000, "Double Bed"));
+                hotelGrand.tambahKamar(new KamarSuite("201", 1200000, true));
+                hotelGrand.tambahKamar(new KamarExecutive("301", 2500000, "Meja Rapat & Proyektor"));
 
-            hotelGrand.tambahTamu(new Tamu("187101001", "Budi Santoso"));
-            hotelGrand.tambahTamu(new Tamu("187101002", "Siti Aminah"));
-        } catch (Exception e) {
-            System.out.println("Gagal menginisialisasi data awal: " + e.getMessage());
+                hotelGrand.tambahTamu(new Tamu("187101001", "Budi Santoso"));
+                hotelGrand.tambahTamu(new Tamu("187101002", "Siti Aminah"));
+            } catch (Exception e) {
+                System.out.println("Gagal menginisialisasi data awal: " + e.getMessage());
+            }
         }
 
         System.out.println("=========================================");
@@ -34,9 +37,10 @@ public class SistemManajemenHotel {
             System.out.println("2. Lihat Daftar Kamar");
             System.out.println("3. Cari Kamar");
             System.out.println("4. Kelola Tamu Hotel");
-            System.out.println("5. Reservasi Kamar (Demo Association)");
-            System.out.println("6. Keluar");
-            System.out.print("Pilih Menu (1-6): ");
+            System.out.println("5. Reservasi Kamar (Demo Association & Write Log)");
+            System.out.println("6. Baca File Log Reservasi (Demo File I/O Teks)");
+            System.out.println("7. Simpan Data & Keluar (Demo Serialization)");
+            System.out.print("Pilih Menu (1-7): ");
 
             try {
                 int pilihan = scanner.nextInt();
@@ -111,7 +115,7 @@ public class SistemManajemenHotel {
                             String nama = scanner.nextLine();
                             hotelGrand.tambahTamu(new Tamu(nik, nama));
                         } else if (menuA == 2) {
-                            System.out.print("NPM/NIK yg dicari: ");
+                            System.out.print("NIK yg dicari: ");
                             hotelGrand.cariTamu(scanner.nextLine());
                         } else if (menuA == 3) {
                             hotelGrand.lihatSemuaTamu();
@@ -124,7 +128,7 @@ public class SistemManajemenHotel {
                         break;
 
                     case 5:
-                        System.out.println("\n-- Sistem Reservasi Kamar (Asosiasi) --");
+                        System.out.println("\n-- Sistem Reservasi Kamar --");
                         System.out.print("Masukkan NIK Pemesan: ");
                         String inputNik = scanner.nextLine();
 
@@ -152,12 +156,20 @@ public class SistemManajemenHotel {
                         break;
 
                     case 6:
+                        hotelGrand.bacaLogReservasi();
+                        System.out.print("Tekan Enter untuk melanjutkan...");
+                        scanner.nextLine();
+                        break;
+
+                    case 7:
+                        System.out.println("\nMenyimpan sesi ke penyimpanan permanen...");
+                        hotelGrand.simpanDataKeFile();
+                        System.out.println("Terima kasih telah menggunakan Sistem Manajemen Hotel!");
                         isRunning = false;
-                        System.out.println("\nTerima kasih telah menggunakan Sistem Manajemen Hotel!");
                         break;
 
                     default:
-                        System.out.println("Pilihan tidak valid! Silahkan pilih angka 1-6.");
+                        System.out.println("Pilihan tidak valid! Silahkan pilih angka 1-7.");
                         break;
                 }
             } catch (InputMismatchException e) {
