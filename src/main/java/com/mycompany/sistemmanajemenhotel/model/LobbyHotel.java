@@ -1,4 +1,4 @@
-package com.mycompany.sistemmanajemenhotel;
+package com.mycompany.sistemmanajemenhotel.model;
 
 import java.io.Serializable;
 

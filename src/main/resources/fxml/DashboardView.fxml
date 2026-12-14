@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="740.0" prefWidth="1180.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.sistemmanajemenhotel.controller.DashboardController">
+
+    <fx:define>
+        <ToggleGroup fx:id="tgJenisKamar"/>
+    </fx:define>
+
+    <!-- HEADER ATAS -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: #1e293b; -fx-padding: 12 20;">
+            <Label fx:id="lblJudulHotel" text="GRAND HOTEL LAMPUNG"
+                   style="-fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold;"/>
+            <Button text="Ubah Nama" onAction="#handleUbahNamaHotel"
+                    style="-fx-background-color: #334155; -fx-text-fill: white; -fx-font-size: 11px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblPetugas" text="Petugas: Admin"
+                   style="-fx-text-fill: #cbd5e1; -fx-font-size: 13px;"/>
+            <Button text="Simpan Data" onAction="#handleSimpanData"
+                    style="-fx-background-color: #0284c7; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- KONTEN UTAMA -->
+    <center>
+        <SplitPane dividerPositions="0.38" BorderPane.alignment="CENTER">
+
+            <!-- PANEL KIRI: FORM DATA KAMAR -->
+            <ScrollPane fitToWidth="true" style="-fx-background-color: #f8fafc;">
+                <VBox spacing="8.0" onKeyPressed="#handleKeyForm" style="-fx-padding: 15;">
+                    <Label text="Form Tambah Kamar" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+                    <Separator/>
+
+                    <Label text="Jenis Kamar:"/>
+                    <HBox spacing="15.0">
+                        <RadioButton fx:id="rbReguler" text="Reguler" selected="true"
+                                     toggleGroup="$tgJenisKamar" onAction="#handlePilihJenis"/>
+                        <RadioButton fx:id="rbSuite" text="Suite"
+                                     toggleGroup="$tgJenisKamar" onAction="#handlePilihJenis"/>
+                        <RadioButton fx:id="rbExecutive" text="Executive"
+                                     toggleGroup="$tgJenisKamar" onAction="#handlePilihJenis"/>
+                    </HBox>
+
+                    <Label text="Nomor Kamar:"/>
+                    <TextField fx:id="tfNomor" promptText="Contoh: 101"/>
+                    <Label fx:id="lblErrorNomor" text="" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label text="Harga per Malam (Rp):"/>
+                    <TextField fx:id="tfHarga" promptText="Contoh: 350000"/>
+                    <Label fx:id="lblErrorHarga" text="" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label text="Kategori Kamar:"/>
+                    <ComboBox fx:id="cbKategori" maxWidth="Infinity" promptText="Pilih Kategori"/>
+                    <Label fx:id="lblErrorKategori" text="" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label text="Tanggal Terdaftar:"/>
+                    <DatePicker fx:id="dpTanggal" maxWidth="Infinity"/>
+                    <Label fx:id="lblErrorTanggal" text="" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label fx:id="lblKhusus" text="Tipe Ranjang:"/>
+                    <TextField fx:id="tfKhusus" promptText="Contoh: Twin Bed"/>
+                    <Label fx:id="lblErrorKhusus" text="" style="-fx-text-fill: red; -fx-font-size: 11px;"/>
+
+                    <Label text="Catatan Fasilitas:"/>
+                    <TextArea fx:id="taCatatan" prefRowCount="2" wrapText="true" promptText="Opsional..."/>
+
+                    <CheckBox fx:id="chkSiapHuni" text="Siap Huni" selected="true"/>
+
+                    <HBox spacing="10.0">
+                        <Button fx:id="btnTambah" text="Tambah Kamar" onAction="#handleAksiForm"
+                                maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Button fx:id="btnReset" text="Reset Form" onAction="#handleAksiForm"
+                                style="-fx-background-color: #64748b; -fx-text-fill: white;"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+
+            <!-- PANEL KANAN: DAFTAR KAMAR & AKSI OPERASIONAL -->
+            <VBox spacing="10.0" style="-fx-padding: 15;">
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <TextField fx:id="tfCari" HBox.hgrow="ALWAYS" onKeyReleased="#handleLiveSearch"
+                               promptText="Ketik untuk mencari kamar secara langsung..."/>
+                    <Button text="Cari Exact" onAction="#handleCariExact"/>
+                    <Button text="Tambah Tamu" onAction="#handleTambahTamu"
+                            style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </HBox>
+
+                <Label text="Daftar Kamar (Klik 2x untuk detail lengkap):" style="-fx-font-weight: bold;"/>
+                <ListView fx:id="lvKamar" VBox.vgrow="ALWAYS" onMouseClicked="#handleKlikDaftar"/>
+
+                <GridPane hgap="8.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25.0"/>
+                        <ColumnConstraints percentWidth="25.0"/>
+                        <ColumnConstraints percentWidth="25.0"/>
+                        <ColumnConstraints percentWidth="25.0"/>
+                    </columnConstraints>
+                    <Button text="Check-In" onAction="#handleCheckIn" maxWidth="Infinity"
+                            GridPane.columnIndex="0" GridPane.rowIndex="0"
+                            style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button text="Ubah Status Huni" onAction="#handleUbahStatusHuni" maxWidth="Infinity"
+                            GridPane.columnIndex="1" GridPane.rowIndex="0"
+                            style="-fx-background-color: #d97706; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button text="Beri Rating" onAction="#handleBeriRating" maxWidth="Infinity"
+                            GridPane.columnIndex="2" GridPane.rowIndex="0"
+                            style="-fx-background-color: #7c3aed; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button text="Hapus Kamar" onAction="#handleHapusKamar" maxWidth="Infinity"
+                            GridPane.columnIndex="3" GridPane.rowIndex="0"
+                            style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                </GridPane>
+            </VBox>
+
+        </SplitPane>
+    </center>
+
+    <!-- FOOTER STATUS -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #e2e8f0; -fx-padding: 6 15;">
+            <Label fx:id="lblStatus" text="Status: Siap." style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblStatistik" text="Kamar: 0 | Tamu: 0" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

@@ -1,1 +1,3 @@
 Pemesan: Budi Santoso (187101001) | Kamar: 101 | Harga: Rp350000.0
+[2026-12-14] Tamu: Budi Santoso (187101001) | Kamar: 201 | Durasi: 1 malam | Total: Rp1.200.000,00
+[2026-12-14] Tamu: gupron (123456789) | Kamar: 301 | Durasi: 1 malam | Total: Rp2.500.000,00
