@@ -12,14 +12,6 @@ public class TransaksiReservasi {
 
     /**
      * Memproses check-in tamu ke kamar dan mencatat log transaksi ke berkas teks.
-     *
-     * @param tamu          objek {@link Tamu} yang melakukan check-in
-     * @param kamar         objek {@link Kamar} yang dipesan
-     * @param tanggalMasuk  tanggal check-in
-     * @param lamaMalam     jumlah malam menginap
-     * @param pathLog       lokasi berkas log transaksi
-     * @return ringkasan struk reservasi
-     * @throws IOException jika gagal menulis ke berkas log
      */
     public static String catatReservasi(Tamu tamu, Kamar kamar, LocalDate tanggalMasuk,
             int lamaMalam, String pathLog) throws IOException {

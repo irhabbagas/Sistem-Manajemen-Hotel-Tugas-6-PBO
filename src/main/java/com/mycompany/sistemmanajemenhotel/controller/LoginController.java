@@ -6,9 +6,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
-/**
- * Controller untuk menangani otentikasi petugas pada halaman LoginView.fxml.
- */
 public class LoginController {
     private static final String USERNAME_PETUGAS = "admin";
     private static final String PASSWORD_PETUGAS = "1234";

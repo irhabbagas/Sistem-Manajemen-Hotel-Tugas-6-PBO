@@ -15,9 +15,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 
-/**
- * Controller utama yang menjembatani interaksi DashboardView.fxml dengan lapisan Model {@link Hotel}.
- */
 public class DashboardController {
     private static final String STYLE_ERROR_BORDER = "-fx-border-color: red;";
     private static final String POLA_NOMOR_KAMAR = "[A-Za-z0-9]{2,6}";
@@ -60,13 +57,6 @@ public class DashboardController {
         dpTanggal.setValue(LocalDate.now());
     }
 
-    /**
-     * Menyuntikkan referensi Model {@link Hotel} dan callback logout ke Controller.
-     *
-     * @param hotel       instance {@link Hotel} yang dikelola
-     * @param namaPetugas nama petugas yang sedang login
-     * @param onLogout    aksi yang dijalankan saat logout
-     */
     public void initData(Hotel hotel, String namaPetugas, Runnable onLogout) {
         this.hotelGrand = hotel;
         this.onLogoutCallback = onLogout;

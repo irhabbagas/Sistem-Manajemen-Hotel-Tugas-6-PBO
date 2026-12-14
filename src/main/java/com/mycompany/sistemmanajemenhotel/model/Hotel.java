@@ -4,13 +4,6 @@ import java.io.*;
 import java.time.LocalDate;
 import java.util.*;
 
-/**
- * Mengelola koleksi {@link Kamar}, data {@link Tamu}, aturan validasi bisnis hotel,
- * transaksi check-in, serta persistensi data menggunakan File I/O.
- *
- * @author Tim SistemManajemenHotel
- * @version 2.0
- */
 public class Hotel {
     private static final String DEFAULT_FILE_DATABASE = "data_hotel.dat";
     private static final String DEFAULT_FILE_LOG = TransaksiReservasi.DEFAULT_FILE_LOG;
@@ -69,9 +62,6 @@ public class Hotel {
 
     /**
      * Menambahkan kamar baru setelah memeriksa keunikan nomor kamar.
-     *
-     * @param kamarBaru objek {@link Kamar} yang akan ditambahkan
-     * @throws IllegalArgumentException jika nomor kamar sudah terdaftar atau null
      */
     public void tambahKamar(Kamar kamarBaru) {
         if (kamarBaru == null) {
@@ -94,9 +84,6 @@ public class Hotel {
 
     /**
      * Mendaftarkan tamu baru ke dalam sistem dengan pencegahan duplikasi NIK.
-     *
-     * @param tamuBaru objek {@link Tamu} baru
-     * @throws IllegalArgumentException jika NIK sudah terdaftar
      */
     public void tambahTamu(Tamu tamuBaru) {
         if (tamuBaru == null) {
@@ -142,14 +129,6 @@ public class Hotel {
 
     /**
      * Memvalidasi aturan check-in kamar dan mencatat transaksi reservasi.
-     *
-     * @param nik          NIK tamu yang melakukan check-in
-     * @param indexKamar   indeks kamar dalam daftar
-     * @param tanggalMasuk tanggal check-in
-     * @return teks struk reservasi
-     * @throws IOException              jika gagal menulis file log
-     * @throws IllegalArgumentException jika tamu tidak terdaftar
-     * @throws IllegalStateException    jika kamar sedang terisi atau dalam perbaikan
      */
     public String prosesCheckIn(String nik, int indexKamar, LocalDate tanggalMasuk) throws IOException {
         Tamu tamu = dataTamu.get(nik.trim());

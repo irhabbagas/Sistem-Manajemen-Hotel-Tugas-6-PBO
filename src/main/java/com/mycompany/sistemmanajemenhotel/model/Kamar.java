@@ -5,9 +5,6 @@ import java.time.LocalDate;
 
 /**
  * Kelas abstrak induk yang merepresentasikan entitas kamar hotel beserta aturan dasar.
- *
- * @author Tim SistemManajemenHotel
- * @version 2.0
  */
 public abstract class Kamar implements Serializable {
     private static final long serialVersionUID = 1L;
